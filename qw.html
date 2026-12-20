@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mayur Gurjar — AI/ML Engineer &amp; Software Developer</title>
+<meta name="claude:search" content="Personal portfolio site for Mayur Gurjar, a CS engineering student and aspiring AI/ML engineer. Dark navy theme with blue-purple glow accents, glassmorphism cards. Has hero, about, skills, projects, timeline, education and contact sections with a working demo contact form.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a; --bg2:#0d1326; --card:rgba(255,255,255,0.04); --card-border:rgba(255,255,255,0.09);
+  --text:#e7e9f3; --muted:#8b93ad; --blue:#4f8cff; --purple:#9b6bff; --glow:rgba(79,140,255,0.25);
+  color-scheme: dark;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth; scroll-padding-top:70px;}
+body{
+  background:radial-gradient(circle at 20% 0%, #121a3a 0%, var(--bg) 45%), var(--bg);
+  color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; overflow-x:hidden;
+}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:1140px; margin:0 auto; padding:0 24px;}
+section{padding:110px 0;}
+@media(max-width:700px){section{padding:72px 0;}}
+
+/* NAV */
+nav{position:fixed; top:0; left:0; right:0; z-index:50; backdrop-filter:blur(14px); background:rgba(10,14,26,0.6); border-bottom:1px solid var(--card-border);}
+nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+.logo{font-weight:700; font-size:1.15rem; background:linear-gradient(90deg,var(--blue),var(--purple)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.navlinks{display:flex; gap:30px; font-size:0.92rem; color:var(--muted);}
+.navlinks a:hover{color:var(--text);}
+.navtoggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+.navtoggle span{width:22px; height:2px; background:var(--text);}
+@media(max-width:800px){
+  .navlinks{position:fixed; top:62px; right:0; left:0; background:#0c1024; flex-direction:column; padding:20px 24px; gap:16px; transform:translateY(-130%); transition:transform .3s; border-bottom:1px solid var(--card-border);}
+  .navlinks.open{transform:translateY(0);}
+  .navtoggle{display:flex;}
+}
+
+/* HERO */
+.hero{padding-top:160px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center; min-height:92vh;}
+@media(max-width:900px){.hero{grid-template-columns:1fr; padding-top:120px; min-height:auto;}}
+.eyebrow{color:var(--blue); font-weight:600; font-size:0.95rem; margin-bottom:14px;}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem); font-weight:700; line-height:1.12; margin-bottom:20px;}
+.hero h1 .grad{background:linear-gradient(100deg,var(--blue),var(--purple)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p.sub{color:var(--muted); font-size:1.08rem; max-width:52ch; margin-bottom:28px;}
+.btnrow{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:30px;}
+.btn{padding:13px 26px; border-radius:10px; font-weight:600; font-size:0.95rem; display:inline-block; transition:transform .15s, box-shadow .15s;}
+.btn-primary{background:linear-gradient(100deg,var(--blue),var(--purple)); color:#fff; box-shadow:0 0 30px var(--glow);}
+.btn-primary:hover{transform:translateY(-2px);}
+.btn-ghost{border:1px solid var(--card-border); color:var(--text); background:rgba(255,255,255,0.02);}
+.btn-ghost:hover{border-color:var(--blue);}
+.social{display:flex; gap:18px;}
+.social a{width:40px; height:40px; border:1px solid var(--card-border); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--muted);}
+.social a:hover{color:var(--blue); border-color:var(--blue);}
+
+.heroart{position:relative; display:flex; align-items:center; justify-content:center;}
+.heroart svg{width:100%; max-width:420px; filter:drop-shadow(0 0 40px rgba(79,140,255,0.25));}
+
+/* SECTION HEADS */
+.sectionhead{margin-bottom:46px;}
+.sectionhead h2{font-size:clamp(1.6rem,3.4vw,2.2rem); font-weight:700;}
+.sectionhead p{color:var(--muted); margin-top:10px; max-width:60ch;}
+
+/* ABOUT */
+.about{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start;}
+@media(max-width:800px){.about{grid-template-columns:1fr;}}
+.about ul{list-style:none; display:flex; flex-direction:column; gap:16px;}
+.about li{display:flex; gap:12px; color:var(--muted); font-size:0.98rem;}
+.dot{width:8px; height:8px; margin-top:7px; border-radius:50%; background:linear-gradient(90deg,var(--blue),var(--purple)); flex-shrink:0;}
+.statcard{background:var(--card); border:1px solid var(--card-border); border-radius:16px; padding:28px; display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+.statcard .n{font-size:1.9rem; font-weight:700; background:linear-gradient(100deg,var(--blue),var(--purple)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.statcard .l{color:var(--muted); font-size:0.85rem;}
+
+/* SKILLS */
+.skillgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+@media(max-width:800px){.skillgrid{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.skillgrid{grid-template-columns:1fr;}}
+.skillcard{background:var(--card); border:1px solid var(--card-border); border-radius:16px; padding:26px; transition:border-color .2s, transform .2s;}
+.skillcard:hover{border-color:var(--blue); transform:translateY(-3px);}
+.skillcard h3{font-size:1.02rem; margin-bottom:14px; color:var(--text);}
+.tags{display:flex; flex-wrap:wrap; gap:8px;}
+.tag{font-size:0.8rem; padding:6px 12px; border-radius:8px; background:rgba(255,255,255,0.05); color:var(--muted); border:1px solid var(--card-border);}
+
+/* PROJECTS */
+.projgrid{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+@media(max-width:800px){.projgrid{grid-template-columns:1fr;}}
+.projcard{background:linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.015)); border:1px solid var(--card-border); border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:14px; position:relative; overflow:hidden;}
+.projcard::before{content:""; position:absolute; inset:0; background:radial-gradient(400px circle at 90% -10%, rgba(155,107,255,0.12), transparent 60%); pointer-events:none;}
+.projcard h3{font-size:1.18rem;}
+.projcard p{color:var(--muted); font-size:0.94rem;}
+.projlinks{display:flex; gap:12px; margin-top:auto; padding-top:6px;}
+.projlinks a{font-size:0.85rem; font-weight:600; padding:9px 16px; border-radius:8px;}
+.projlinks .live{background:linear-gradient(100deg,var(--blue),var(--purple)); color:#fff;}
+.projlinks .code{border:1px solid var(--card-border); color:var(--text);}
+
+/* TIMELINE */
+.timeline{position:relative; padding-left:26px; border-left:2px solid var(--card-border);}
+.titem{position:relative; padding-bottom:36px;}
+.titem:last-child{padding-bottom:0;}
+.titem::before{content:""; position:absolute; left:-32px; top:3px; width:12px; height:12px; border-radius:50%; background:linear-gradient(100deg,var(--blue),var(--purple)); box-shadow:0 0 12px var(--glow);}
+.titem h3{font-size:1.02rem; margin-bottom:4px;}
+.titem p{color:var(--muted); font-size:0.92rem;}
+
+/* EDUCATION */
+.educard{background:var(--card); border:1px solid var(--card-border); border-radius:18px; padding:32px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.educard h3{font-size:1.15rem; margin-bottom:6px;}
+.educard p{color:var(--muted);}
+.educard .badge{align-self:center; font-size:0.85rem; padding:8px 16px; border-radius:20px; border:1px solid var(--card-border); color:var(--blue); white-space:nowrap;}
+
+/* CONTACT */
+.contactgrid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:46px;}
+@media(max-width:800px){.contactgrid{grid-template-columns:1fr;}}
+.cinfo p{color:var(--muted); margin:16px 0; display:flex; gap:10px;}
+.form{display:grid; gap:16px;}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+@media(max-width:520px){.row2{grid-template-columns:1fr;}}
+input,textarea{background:rgba(255,255,255,0.03); border:1px solid var(--card-border); border-radius:10px; padding:13px 14px; color:var(--text); font-family:inherit; font-size:0.95rem;}
+input:focus,textarea:focus{outline:2px solid var(--blue); border-color:transparent;}
+textarea{resize:vertical; min-height:120px;}
+.formmsg{font-size:0.9rem; color:var(--blue); min-height:20px;}
+
+footer{border-top:1px solid var(--card-border); padding:40px 0; text-align:center; color:var(--muted); font-size:0.88rem;}
+footer .logo{display:block; margin-bottom:8px; font-size:1.1rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#home">Mayur Gurjar</a>
+    <button class="navtoggle" id="navtoggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="navlinks" id="navlinks">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+      <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">Hi, I'm Mayur Gurjar</div>
+      <h1>Building <span class="grad">Intelligent Solutions</span> with Code &amp; AI</h1>
+      <p class="sub">Computer Science Engineering Student · AI/ML Enthusiast · Python Developer</p>
+      <p class="sub">I build practical software solutions using Python, Machine Learning, Generative AI, and modern web technologies. I enjoy solving real-world problems through technology.</p>
+      <div class="btnrow">
+        <a href="#projects" class="btn btn-primary">View My Projects</a>
+        <a href="#" class="btn btn-ghost" id="resumeBtn">Download Resume</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/mayurgurjar817" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.03 3.26 9.29 7.78 10.8.57.1.78-.25.78-.55v-2.15c-3.17.69-3.84-1.36-3.84-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.72-1.54-2.53-.29-5.2-1.27-5.2-5.63 0-1.24.44-2.26 1.17-3.06-.12-.29-.5-1.46.11-3.04 0 0 .96-.31 3.14 1.17a10.8 10.8 0 015.72 0c2.18-1.48 3.14-1.17 3.14-1.17.6 1.58.22 2.75.11 3.04.73.8 1.17 1.82 1.17 3.06 0 4.37-2.68 5.33-5.23 5.61.41.36.78 1.07.78 2.16v3.2c0 .3.2.66.79.55 4.52-1.51 7.77-5.77 7.77-10.8C23.02 5.24 18.27.5 12 .5z"></path></svg>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM.5 8.98h4.96V23H.5zM9.5 8.98h4.76v1.92h.07c.66-1.25 2.28-2.56 4.69-2.56 5.02 0 5.95 3.3 5.95 7.6V23h-4.96v-6.08c0-1.45-.03-3.32-2.03-3.32-2.03 0-2.34 1.59-2.34 3.22V23H9.5z"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="heroart">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4f8cff"></stop><stop offset="1" stop-color="#9b6bff"></stop>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="url(#g1)" stroke-width="1" opacity="0.35"></circle>
+        <circle cx="200" cy="200" r="110" fill="none" stroke="url(#g1)" stroke-width="1" opacity="0.5"></circle>
+        <g stroke="url(#g1)" stroke-width="1.4" opacity="0.8">
+          <line x1="200" y1="200" x2="90" y2="120"></line><line x1="200" y1="200" x2="320" y2="110"></line>
+          <line x1="200" y1="200" x2="330" y2="260"></line><line x1="200" y1="200" x2="100" y2="290"></line>
+          <line x1="200" y1="200" x2="200" y2="60"></line>
+        </g>
+        <circle cx="200" cy="200" r="34" fill="url(#g1)"></circle>
+        <circle cx="90" cy="120" r="10" fill="#4f8cff"></circle><circle cx="320" cy="110" r="8" fill="#9b6bff"></circle>
+        <circle cx="330" cy="260" r="9" fill="#4f8cff"></circle><circle cx="100" cy="290" r="7" fill="#9b6bff"></circle>
+        <circle cx="200" cy="60" r="8" fill="#4f8cff"></circle>
+        <text x="200" y="207" font-family="monospace" font-size="20" fill="#fff" text-anchor="middle">&lt;/&gt;</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sectionhead"><h2>About Me</h2><p>A quick look at where I'm coming from and where I'm headed.</p></div>
+    <div class="about">
+      <ul>
+        <li><span class="dot"></span>Currently pursuing a B.Tech in Computer Science Engineering.</li>
+        <li><span class="dot"></span>Interested in Artificial Intelligence, Machine Learning, and Software Development.</li>
+        <li><span class="dot"></span>Experience building practical projects using Python, Streamlit, and machine learning libraries.</li>
+        <li><span class="dot"></span>Always learning new technologies and improving problem-solving skills.</li>
+      </ul>
+      <div class="statcard">
+        <div><div class="n">5+</div><div class="l">Projects built</div></div>
+        <div><div class="n">2nd</div><div class="l">Year CSE student</div></div>
+        <div><div class="n">AI/ML</div><div class="l">Core focus area</div></div>
+        <div><div class="n">2029</div><div class="l">Expected graduation</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sectionhead"><h2>Skills</h2><p>Tools and technologies I use to build and ship projects.</p></div>
+    <div class="skillgrid">
+      <div class="skillcard"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">JavaScript</span></div></div>
+      <div class="skillcard"><h3>Web Development</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span></div></div>
+      <div class="skillcard"><h3>AI &amp; Machine Learning</h3><div class="tags"><span class="tag">Machine Learning</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span></div></div>
+      <div class="skillcard"><h3>Generative AI</h3><div class="tags"><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Hugging Face</span><span class="tag">CrewAI</span><span class="tag">LangGraph</span></div></div>
+      <div class="skillcard"><h3>Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Streamlit</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sectionhead"><h2>Featured Projects</h2><p>A few things I've built while learning AI, ML, and software development.</p></div>
+    <div class="projgrid">
+
+      <div class="projcard">
+        <h3>Online Retail Intelligence</h3>
+        <p>A machine learning and data analytics platform analyzing retail transactions, revenue trends, and customer purchasing patterns — with RFM customer segmentation, Random Forest sales prediction, and Isolation Forest anomaly detection.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">Streamlit</span></div>
+        <div class="projlinks"><a class="code" href="https://github.com/mayurgurjar817" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+
+      <div class="projcard">
+        <h3>AI Disaster Alerting App</h3>
+        <p>A weather-based disaster monitoring and early-warning application that uses live environmental and weather data to help identify potential risks.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Open-Meteo</span></div>
+        <div class="projlinks">
+          <a class="live" href="https://ai-disaster-alerting-app.streamlit.app/" target="_blank" rel="noopener">Live Demo</a>
+          <a class="code" href="https://github.com/mayurgurjar817" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="projcard">
+        <h3>AI Disaster Management System</h3>
+        <p>A companion disaster-management dashboard that tracks risk indicators and helps coordinate response information in one place.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Open-Meteo</span></div>
+        <div class="projlinks">
+          <a class="live" href="https://ai-disaster-management.streamlit.app/" target="_blank" rel="noopener">Live Demo</a>
+          <a class="code" href="https://github.com/mayurgurjar817" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="projcard">
+        <h3>RAG Document Q&amp;A Application</h3>
+        <p>An AI-powered application that answers questions using relevant information retrieved from uploaded documents, built on a retrieval-augmented generation pipeline.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Hugging Face</span><span class="tag">Streamlit</span></div>
+        <div class="projlinks">
+          <a class="live" href="https://ragopen.streamlit.app/" target="_blank" rel="noopener">Live Demo</a>
+          <a class="code" href="https://github.com/mayurgurjar817" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="projcard">
+        <h3>Weather Forecasting App</h3>
+        <p>A clean weather application that provides current conditions and forecasts for selected cities.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Weather Data Integration</span></div>
+        <div class="projlinks">
+          <a class="live" href="https://weather-forecast-pp.streamlit.app/" target="_blank" rel="noopener">Live Demo</a>
+          <a class="code" href="https://github.com/mayurgurjar817" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="sectionhead"><h2>Learning Journey</h2><p>How my focus has evolved so far.</p></div>
+    <div class="timeline">
+      <div class="titem"><h3>Programming Fundamentals</h3><p>Learning Python and core programming concepts.</p></div>
+      <div class="titem"><h3>Machine Learning</h3><p>Exploring machine learning algorithms and data analysis.</p></div>
+      <div class="titem"><h3>AI-Powered Applications</h3><p>Building applications that put ML models to practical use.</p></div>
+      <div class="titem"><h3>Generative AI &amp; RAG</h3><p>Working with LangChain, ChromaDB, and retrieval-augmented generation systems.</p></div>
+      <div class="titem"><h3>Agentic AI</h3><p>Exploring agentic workflows using CrewAI and LangGraph.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sectionhead"><h2>Education</h2></div>
+    <div class="educard">
+      <div><h3>B.Tech — Computer Science Engineering</h3><p>Acropolis Institute of Technology and Research, Indore</p></div>
+      <div class="badge">Expected Graduation: 2029</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sectionhead"><h2>Let's Build Something Great Together</h2><p>Have a project in mind or just want to connect? Send a message.</p></div>
+    <div class="contactgrid">
+      <div class="cinfo">
+        <p>📍 Indore, Madhya Pradesh, India</p>
+        <p>💻 <a href="https://github.com/mayurgurjar817" target="_blank" rel="noopener">github.com/mayurgurjar817</a></p>
+        <p>🌐 <a href="https://what-umber-tau.vercel.app/" target="_blank" rel="noopener">what-umber-tau.vercel.app</a></p>
+      </div>
+      <form class="form" id="contactForm">
+        <div class="row2">
+          <input type="text" placeholder="Name" required="">
+          <input type="email" placeholder="Email" required="">
+        </div>
+        <input type="text" placeholder="Subject" required="">
+        <textarea placeholder="Message" required=""></textarea>
+        <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Send Message</button>
+        <div class="formmsg" id="formmsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Mayur Gurjar</span>
+    Designed &amp; built with passion for technology.<br>
+    © 2026 Mayur Gurjar. All rights reserved.
+  </div>
+</footer>
+
+<script>
+document.getElementById('navtoggle').addEventListener('click', ()=>document.getElementById('navlinks').classList.toggle('open'));
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('formmsg').textContent = "Thanks! This is a demo form — connect it to an email service (e.g. Formspree) to receive real messages.";
+  this.reset();
+});
+document.getElementById('resumeBtn').addEventListener('click', function(e){
+  e.preventDefault();
+  alert('Add your resume PDF and link it here.');
+});
+</script>
+
+
+</body>
+</html>
